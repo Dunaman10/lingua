@@ -122,7 +122,17 @@ export default function Index() {
         </View>
 
         {/* Start Learning Action */}
-        <View className="w-full">
+        <View className="w-full gap-3">
+          <TouchableOpacity
+            activeOpacity={0.85}
+            onPress={() => router.push("/language-selection")}
+            className="w-full h-14 bg-white border-[1.5px] border-border rounded-2xl flex-row items-center justify-center px-6"
+          >
+            <Text className="font-poppins-semibold text-text-primary text-[16px]">
+              Choose Language
+            </Text>
+          </TouchableOpacity>
+
           <TouchableOpacity
             activeOpacity={0.85}
             className="w-full h-14 bg-lingua-deep-purple rounded-2xl flex-row items-center justify-center px-6 shadow-sm"
