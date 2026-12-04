@@ -12,12 +12,16 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { LANGUAGES } from "@/data/languages";
 import { images } from "@/constants/images";
+import { useLanguageStore } from "@/store/useLanguageStore";
 import type { SupportedLanguageCode } from "@/types/learning";
 
 export default function LanguageSelectionScreen() {
   const router = useRouter();
+  const { selectedLanguage, setSelectedLanguage } = useLanguageStore();
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCode, setSelectedCode] = useState<SupportedLanguageCode>("es");
+  const [selectedCode, setSelectedCode] = useState<SupportedLanguageCode>(
+    selectedLanguage ?? "es"
+  );
 
   const filteredLanguages = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -30,7 +34,12 @@ export default function LanguageSelectionScreen() {
   }, [searchQuery]);
 
   const handleConfirm = () => {
-    router.back();
+    setSelectedLanguage(selectedCode);
+    if (router.canGoBack()) {
+      router.back();
+    } else {
+      router.replace("/");
+    }
   };
 
   return (
